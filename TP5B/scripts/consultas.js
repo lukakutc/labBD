@@ -31,6 +31,26 @@ db.salida.deleteOne(
    {tipo: "fin de curso", fecha_inicio: {$gte: fecha_inf, $lte: fecha_sup} }
 )
 
+// mostramos que ya no está el documento eliminado, al contar la cantidad de salidas en la semana que cumplen el criterio (antes de la eliminacion había solo 1, ahora no debe haber coincidencias):
+const fecha_actual = new Date()
+const fecha_inf = new Date()
+const fecha_sup = new Date()
+
+fecha_inf.setDate(fecha_actual.getDate() - fecha_actual.getDay())
+fecha_sup.setDate(fecha_inf.getDate() + 7)
+
+db.salida.aggregate([
+   {$match: {
+      tipo: "fin de curso", 
+      fecha_inicio: {$gte: fecha_inf, $lte: fecha_sup}
+   } },
+   { $group: { 
+      _id: {tipo: "fin de curso"}, 
+      salidas: { $sum: 1 } 
+   } }
+])
+
+
 
 // Consulta 4: Modificar la dirección y telefono de un empleado de tipo = "Docente".
 
