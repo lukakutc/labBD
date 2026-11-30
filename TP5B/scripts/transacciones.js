@@ -84,6 +84,9 @@ try{
    sesion.endSession()
 }
 
+//CONSULTAMOS EL EMPLEADO INGRESADO, PARA CORROBORAR QUE NO ESTÁ
+
+db.empleado.find({nro_doc:"40123454"})
 
 //Transacción con commit EXITOSO: Insertamos un empleado de tipo = Docente, y lo insertamos como acompañante en una salida programada para el 02/12/2026, esta vez con tipo_doc: 'DNI', que es correcto.
 
@@ -111,4 +114,10 @@ try{
    sesion.endSession()
 }
 
+// CONSULTAMOS EL EMPLEADO INGRESADO, PARA CORROBORAR QUE SÍ ESTÁ
 
+db.empleado.find({nro_doc:"40123454"})
+
+// Consultamos para verificar la modificación a la salida.
+
+db.salida.findOne({ estado: "planificada", tipo: "fin de curso", descripcion: "Viaje de fin de curso de 5to año"})
